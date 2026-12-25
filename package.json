@@ -1,0 +1,34 @@
+{
+  "name": "web-defense-template",
+  "version": "2.2.0",
+  "description": "Lightweight reusable full-stack anti-sniffing & anti-automation Web defense module (ECDH P-256 + Adaptive PoW + AES-256-GCM + HMAC + Edge Worker)",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node test/smoke.js"
+  },
+  "exports": {
+    "./server": "./server/defenseKit.js",
+    "./store": "./server/storeAdapter.js",
+    "./client": "./client/secureClient.js",
+    "./pow": "./client/utils/powSolver.js"
+  },
+  "keywords": [
+    "security",
+    "ecdh",
+    "aes-256-gcm",
+    "pow",
+    "hashcash",
+    "rate-limiter",
+    "express",
+    "webcrypto",
+    "cloudflare-worker"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "optionalDependencies": {
+    "better-sqlite3": "^13.2.0",
+    "express": "^5.3.0"
+  }
+}
