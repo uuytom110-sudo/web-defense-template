@@ -1,6 +1,6 @@
 {
   "name": "web-defense-template",
-  "version": "2.2.0",
+  "version": "3.0.0",
   "description": "Lightweight reusable full-stack anti-sniffing & anti-automation Web defense module (ECDH P-256 + Adaptive PoW + AES-256-GCM + HMAC + Edge Worker)",
   "type": "module",
   "license": "MIT",
@@ -10,6 +10,7 @@
   "exports": {
     "./server": "./server/defenseKit.js",
     "./store": "./server/storeAdapter.js",
+    "./network": "./server/primitives/networkTrust.js",
     "./client": "./client/secureClient.js",
     "./pow": "./client/utils/powSolver.js"
   },
