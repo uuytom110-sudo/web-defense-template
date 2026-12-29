@@ -1,32 +1,31 @@
 {
   "name": "web-defense-template",
-  "version": "3.0.0",
-  "description": "Lightweight reusable full-stack anti-sniffing & anti-automation Web defense module (ECDH P-256 + Adaptive PoW + AES-256-GCM + HMAC + Edge Worker)",
-  "type": "module",
+  "version": "2.3.0",
+  "private": false,
   "license": "MIT",
-  "scripts": {
-    "test": "node test/smoke.js"
+  "type": "module",
+  "description": "Unified lightweight zero-dependency full-stack web defense kit (pure AEAD, zero-secret-on-wire X-Edge-Auth, Cluster-safe Redis Lua, O(1) two-window short-circuit rate limit, CIDR trust boundary)",
+  "engines": {
+    "node": ">=18.18.0"
   },
   "exports": {
     "./server": "./server/defenseKit.js",
-    "./store": "./server/storeAdapter.js",
-    "./network": "./server/primitives/networkTrust.js",
+    "./store": "./server/store.js",
+    "./redis": "./server/primitives/redisClient.js",
     "./client": "./client/secureClient.js",
     "./pow": "./client/utils/powSolver.js"
   },
-  "keywords": [
-    "security",
-    "ecdh",
-    "aes-256-gcm",
-    "pow",
-    "hashcash",
-    "rate-limiter",
-    "express",
-    "webcrypto",
-    "cloudflare-worker"
-  ],
-  "engines": {
-    "node": ">=20.0.0"
+  "scripts": {
+    "test": "NODE_ENV=test node --test test/*.test.js",
+    "security:scan": "node scripts/security-scan.js"
+  },
+  "peerDependencies": {
+    "express": "^4.22.0 || ^5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "express": {
+      "optional": true
+    }
   },
   "optionalDependencies": {
     "better-sqlite3": "^13.2.0",
